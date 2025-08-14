@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Armazenamento de Dados Pessoais</title>
+    <link rel="stylesheet" href="src/css/style.css">
+</head>
+<body>
+    <!-- Título principal da página -->
+    <h1>Sistema de Armazenamento de Dados Pessoais</h1>
+
+    <!-- Seção para adicionar ou editar uma pessoa -->
+    <section>
+        <h2 id="formTitle">Adicionar Nova Pessoa</h2>
+        <form id="personForm">
+            <label for="name">Nome:</label>
+            <input type="text" id="name" required><br><br>
+
+            <label for="birthdate">Data de Nascimento:</label>
+            <input type="date" id="birthdate" required><br><br>
+
+            <label for="phone">Telefone:</label>
+            <input type="text" id="phone" required><br><br>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" required><br><br>
+
+
+            <button type="submit" id="submitButton">Adicionar Pessoa</button>
+            <button type="button" id="cancelButton" style="display: none;">Cancelar</button>
+        </form>
+    </section>
+
+    <!-- Seção para exibir as pessoas registradas -->
+    <section>
+        <h2>Pessoas Registradas</h2>
+        <div class="search-container">
+            <label for="searchInput">Buscar por Nome ou Email:</label>
+            <input type="text" id="searchInput" placeholder="Digite um nome ou email...">
+        </div>
+        <ul id="peopleList"></ul>
+    </section>
+
+    <script src="src/models/Person.js"></script>
+    <script src="src/factories/PersonFactory.js"></script>
+    <script src="src/services/StorageManager.js"></script>
+    <script src="src/controllers/RegistrationController.js"></script>
+</body>
+</html>
